@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}View Credential - Secure Password Manager{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 20px auto;">
+    <h1>Credential Details</h1>
+    
+    <div class="form-group">
+        <label>Service</label>
+        <div style="padding: 12px; background: #f3f4f6; border-radius: 6px;">
+            <strong>{{ service }}</strong>
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label>Username</label>
+        <div style="padding: 12px; background: #f3f4f6; border-radius: 6px;">
+            {{ username }}
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label>Password</label>
+        <div class="password-field" id="password-display">{{ password }}</div>
+        <small style="color: #ef4444; margin-top: 8px; display: block;">⚠ Password is visible. Close this page when done.</small>
+    </div>
+    
+    <div class="btn-group">
+        <button onclick="copyPassword()" class="btn btn-primary">Copy Password</button>
+        <a href="{{ url_for('vault') }}" class="btn btn-secondary">Back to Vault</a>
+    </div>
+</div>
+
+<script>
+function copyPassword() {
+    const password = '{{ password }}';
+    navigator.clipboard.writeText(password).then(() => {
+        alert('Password copied to clipboard!');
+    }).catch(() => {
+        alert('Failed to copy password');
+    });
+}
+</script>
+{% endblock %}

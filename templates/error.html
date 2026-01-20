@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Error{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center; padding: 50px;">
+    <h1>⚠ Something went wrong</h1>
+    <p>We couldn't load the page you requested.</p>
+    {% if error_message %}
+    <div class="alert alert-danger" style="margin-top: 20px;">
+        {{ error_message }}
+    </div>
+    {% endif %}
+    <a href="{{ url_for('index') }}" class="btn btn-primary" style="margin-top: 30px;">Go to Home</a>
+</div>
+{% endblock %}

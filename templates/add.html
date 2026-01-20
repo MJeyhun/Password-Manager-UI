@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Add Credential - Secure Password Manager{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 20px auto;">
+    <h1>Add New Credential</h1>
+    <form method="POST" action="{{ url_for('add_credential') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        
+        <div class="form-group">
+            <label for="service">Service Name</label>
+            <input type="text" id="service" name="service" required autofocus placeholder="e.g., Gmail, Facebook">
+        </div>
+        
+        <div class="form-group">
+            <label for="username">Username/Email</label>
+            <input type="text" id="username" name="username" required placeholder="your@email.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div style="display: flex; gap: 10px;">
+                <input type="password" id="password" name="password" required style="flex: 1;">
+                <button type="button" class="btn btn-secondary" onclick="generatePassword()">Generate</button>
+                <button type="button" class="btn btn-secondary" onclick="togglePassword()">Show</button>
+            </div>
+        </div>
+        
+        <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Save Credential</button>
+            <a href="{{ url_for('vault') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<script>
+function togglePassword() {
+    const input = document.getElementById('password');
+    input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+async function generatePassword() {
+    try {
+        const response = await fetch('{{ url_for("generate_password") }}');
+        const data = await response.json();
+        document.getElementById('password').value = data.password;
+        document.getElementById('password').type = 'text';
+    } catch (error) {
+        alert('Failed to generate password');
+    }
+}
+</script>
+{% endblock %}
